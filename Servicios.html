@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios | XONXA Ingeniería</title>
+    <meta name="description" content="Cuadros eléctricos, automatización PLC y mantenimiento industrial en A Coruña.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos-alt.css">
+    <style>
+        body { background: var(--bg-primary); }
+
+        .hero-lateral {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            align-items: center;
+            gap: 50px;
+            padding: 130px 8% 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-lateral h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--text-primary);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero-lateral .lead { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.7; }
+
+        .hero-lateral .img-wrap {
+            height: 340px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .hero-lateral .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+        .servicios-detalle {
+            padding: 60px 8% 80px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .servicio-block {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 40px;
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .servicio-block:first-child { padding-top: 0; }
+
+        .servicio-block .thumb { border-radius: 8px; overflow: hidden; height: 140px; }
+        .servicio-block .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+        .servicio-block h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .servicio-block p { color: var(--text-secondary); line-height: 1.7; margin-bottom: 16px; }
+        .servicio-block .meta { font-size: 0.85rem; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+
+        @media (max-width: 768px) {
+            .hero-lateral { grid-template-columns: 1fr; padding: 100px 5% 40px; gap: 30px; }
+            .hero-lateral .img-wrap { order: -1; height: 220px; }
+            .servicios-detalle { padding: 40px 5% 60px; }
+            .servicio-block { grid-template-columns: 1fr; gap: 16px; }
+            .servicio-block .thumb { height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="mobile-nav" id="mobileNav">
+        <a href="index.html" onclick="closeMobileNav()">Inicio</a>
+        <a href="Servicios.html" onclick="closeMobileNav()">Servicios</a>
+        <a href="Proyectos.html" onclick="closeMobileNav()">Proyectos</a>
+        <a href="Contacto.html" onclick="closeMobileNav()">Contacto</a>
+    </nav>
+
+    <header class="site-header relative">
+        <nav aria-label="Navegación principal">
+            <a href="index.html" class="nav-logo">
+                <img src="logo_de_xonxa.png" alt="XONXA Ingeniería" class="logo-img" width="48" height="48">
+            </a>
+            <ul class="menu" role="list">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="Servicios.html">Servicios</a></li>
+                <li><a href="Proyectos.html">Proyectos</a></li>
+                <li><a href="Contacto.html">Contacto</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-lateral" aria-labelledby="servicios-heading">
+            <div>
+                <h1 id="servicios-heading">Lo que hacemos</h1>
+                <p class="lead">Desde el boceto hasta la puesta en marcha. Te acompañamos en todo el ciclo de vida de tu instalación eléctrica industrial.</p>
+            </div>
+            <div class="img-wrap">
+                <img src="foto_automatizacion.jpeg" alt="Control y automatización industrial" loading="eager">
+            </div>
+        </section>
+
+        <section class="servicios-detalle" aria-label="Detalle de servicios">
+            <article class="servicio-block">
+                <div class="thumb">
+                    <img src="fondo_pagina_web.jpg" alt="Cuadro eléctrico industrial" loading="lazy">
+                </div>
+                <div>
+                    <p class="meta">Diseño y fabricación</p>
+                    <h2>Cuadros eléctricos a medida</h2>
+                    <p>Esquemas unifilares, lista de materiales, cableado y etiquetado. Cada cuadro se diseña para tu proceso y tu espacio. Materiales certificados y documentación técnica completa.</p>
+                    <a href="Contacto.html" class="btn">Pedir presupuesto</a>
+                </div>
+            </article>
+            <article class="servicio-block">
+                <div class="thumb">
+                    <img src="foto_automatizacion.jpeg" alt="Automatización PLC" loading="lazy">
+                </div>
+                <div>
+                    <p class="meta">Control y supervisión</p>
+                    <h2>Automatización PLC y HMI</h2>
+                    <p>Programación de autómatas, pantallas táctiles y redes industriales. Integramos señales de sensores y actuadores para que tu proceso funcione de forma automática y supervisable.</p>
+                    <a href="Contacto.html" class="btn">Consultar automatización</a>
+                </div>
+            </article>
+            <article class="servicio-block">
+                <div class="thumb">
+                    <img src="foto_mantenimiento.jpeg" alt="Mantenimiento eléctrico" loading="lazy">
+                </div>
+                <div>
+                    <p class="meta">Soporte continuo</p>
+                    <h2>Mantenimiento preventivo y correctivo</h2>
+                    <p>Revisiones programadas y actuación rápida cuando algo falla. Cubrimos industrias en A Coruña y provincia. Objetivo: cero paradas no planificadas por averías eléctricas.</p>
+                    <a href="Contacto.html" class="btn">Solicitar visita</a>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+        hamburger.addEventListener('click', () => {
+            const isOpen = mobileNav.classList.toggle('open');
+            hamburger.classList.toggle('open');
+            hamburger.setAttribute('aria-expanded', isOpen);
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+        function closeMobileNav() {
+            mobileNav.classList.remove('open');
+            hamburger.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        }
+    </script>
+</body>
+</html>

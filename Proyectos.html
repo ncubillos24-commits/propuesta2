@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos | XONXA Ingeniería</title>
+    <meta name="description" content="Sectores en los que trabajamos: industrial, renovable, naval, educación, retail y hostelería.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos-alt.css">
+    <style>
+        body { background: var(--bg-primary); }
+
+        .proyectos-hero {
+            padding: 130px 8% 80px;
+            background: linear-gradient(180deg, rgba(30,41,59,0.88) 0%, rgba(30,41,59,0.7) 100%),
+                url('foto_industrial.jpeg') center/cover no-repeat;
+            color: white;
+        }
+
+        .proyectos-hero .wrap { max-width: 700px; }
+
+        .proyectos-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 16px;
+        }
+
+        .proyectos-hero p { font-size: 1.1rem; opacity: 0.9; line-height: 1.7; }
+
+        .proyectos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 200px;
+            gap: 16px;
+            padding: 60px 8% 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .proy-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .proy-item.destacado { grid-column: span 2; grid-row: span 2; }
+
+        .proy-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+            z-index: 1;
+        }
+
+        .proy-item .bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s ease;
+        }
+
+        .proy-item:hover .bg { transform: scale(1.08); }
+
+        .proy-item .txt { position: relative; z-index: 2; }
+        .proy-item .cat { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.9; margin-bottom: 4px; }
+        .proy-item h2 { font-size: 1.3rem; font-weight: 700; }
+        .proy-item.destacado h2 { font-size: 1.6rem; }
+
+        .cta-proyectos { text-align: center; padding: 0 8% 60px; }
+
+        @media (max-width: 900px) {
+            .proyectos-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; padding: 40px 5% 60px; }
+            .proy-item.destacado { grid-column: span 1; grid-row: span 1; }
+            .proyectos-hero { padding: 100px 5% 60px; }
+        }
+
+        @media (max-width: 500px) {
+            .proyectos-grid { grid-template-columns: 1fr; grid-auto-rows: 160px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="mobile-nav" id="mobileNav">
+        <a href="index.html" onclick="closeMobileNav()">Inicio</a>
+        <a href="Servicios.html" onclick="closeMobileNav()">Servicios</a>
+        <a href="Proyectos.html" onclick="closeMobileNav()">Proyectos</a>
+        <a href="Contacto.html" onclick="closeMobileNav()">Contacto</a>
+    </nav>
+
+    <header class="site-header">
+        <nav aria-label="Navegación principal">
+            <a href="index.html" class="nav-logo">
+                <img src="logo_de_xonxa.png" alt="XONXA Ingeniería" class="logo-img" width="48" height="48">
+            </a>
+            <ul class="menu" role="list">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="Servicios.html">Servicios</a></li>
+                <li><a href="Proyectos.html">Proyectos</a></li>
+                <li><a href="Contacto.html">Contacto</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="proyectos-hero" aria-labelledby="proyectos-heading">
+            <div class="wrap">
+                <h1 id="proyectos-heading">Sectores en los que trabajamos</h1>
+                <p>Industria, energías renovables, naval, educación, centros comerciales y hostelería. Cada sector tiene sus exigencias; nosotros adaptamos la solución.</p>
+            </div>
+        </section>
+
+        <section class="proyectos-grid" aria-label="Sectores de actividad">
+            <a href="Contacto.html" class="proy-item destacado" aria-label="Proyectos sector industrial">
+                <div class="bg" style="background-image:url('foto_industrial.jpeg');"></div>
+                <div class="txt"><span class="cat">Sector</span><h2>Industrial</h2></div>
+            </a>
+            <a href="Contacto.html" class="proy-item" aria-label="Proyectos energías renovables">
+                <div class="bg" style="background-image:url('foto_renovable.jpeg');"></div>
+                <div class="txt"><span class="cat">Sector</span><h2>Renovable</h2></div>
+            </a>
+            <a href="Contacto.html" class="proy-item" aria-label="Proyectos sector naval">
+                <div class="bg" style="background-image:url('foto_naval.jpeg');"></div>
+                <div class="txt"><span class="cat">Sector</span><h2>Naval</h2></div>
+            </a>
+            <a href="Contacto.html" class="proy-item" aria-label="Proyectos educación">
+                <div class="bg" style="background-image:url('foto_educacion.jpeg');"></div>
+                <div class="txt"><span class="cat">Infraestructura</span><h2>Educación</h2></div>
+            </a>
+            <a href="Contacto.html" class="proy-item" aria-label="Proyectos centros comerciales">
+                <div class="bg" style="background-image:url('foto_centro_comercial.jpeg');"></div>
+                <div class="txt"><span class="cat">Instalaciones</span><h2>Centros Comerciales</h2></div>
+            </a>
+            <a href="Contacto.html" class="proy-item" aria-label="Proyectos sector hotelero">
+                <div class="bg" style="background-image:url('foto_hotel.jpeg');"></div>
+                <div class="txt"><span class="cat">Servicios</span><h2>Hotelero</h2></div>
+            </a>
+        </section>
+
+        <div class="cta-proyectos">
+            <a href="Contacto.html" class="btn">Cuéntanos tu proyecto</a>
+        </div>
+    </main>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+        hamburger.addEventListener('click', () => {
+            const isOpen = mobileNav.classList.toggle('open');
+            hamburger.classList.toggle('open');
+            hamburger.setAttribute('aria-expanded', isOpen);
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+        function closeMobileNav() {
+            mobileNav.classList.remove('open');
+            hamburger.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        }
+    </script>
+</body>
+</html>
